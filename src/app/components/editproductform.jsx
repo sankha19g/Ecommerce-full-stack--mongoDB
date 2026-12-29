@@ -1,51 +1,104 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { CATEGORIES, SUBCATEGORIES, normalizeTags } from "../lib/categories";
 
-
-export default function EditProductForm({ id, title, company, price, costprice, image, rating }) {
+export default function EditProductForm({
+    id,
+    title,
+    company,
+    price,
+    costprice,
+    image,
+    rating,
+    category,
+    subcategory,
+    tags,
+}) {
     const router = useRouter();
 
-    const [newTitle, setNewTitle] = useState(title);
-    const [newCompany, setNewCompany] = useState(company);
-    const [newPrice, setNewPrice] = useState(price);
-    const [newCostPrice, setNewCostPrice] = useState(costprice);
-    const [newImage, setNewImage] = useState(image);
-    const [newRating, setNewRating] = useState(rating);
+    const [newTitle, setNewTitle] = useState(title ?? "");
+    const [newCompany, setNewCompany] = useState(company ?? "");
+    const [newPrice, setNewPrice] = useState(price ?? "");
+    const [newCostPrice, setNewCostPrice] = useState(costprice ?? "");
+    const [newImage, setNewImage] = useState(image ?? "");
+    const [newRating, setNewRating] = useState(rating ?? "");
+    const [newCategory, setNewCategory] = useState(category || CATEGORIES[0]);
+    const [newSubcategory, setNewSubcategory] = useState(subcategory ?? "");
+    const [newTagsInput, setNewTagsInput] = useState(
+        Array.isArray(tags) ? tags.join(", ") : ""
+    );
+
+    const availableSubcategories = SUBCATEGORIES[newCategory] || [];
+
+    const handleCategoryChange = (value) => {
+        setNewCategory(value);
+        setNewSubcategory("");
+    };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        if (!newTitle.trim() || !newImage.trim()) {
+            alert("Product name and image URL are required");
+            return;
+        }
+        const priceNum = Number(newPrice);
+        const costpriceNum = Number(newCostPrice);
+        const ratingNum = Number(newRating);
+
+        if (newPrice === "" || !Number.isFinite(priceNum) || priceNum < 0) {
+            alert("Price must be a valid non-negative number");
+            return;
+        }
+        if (newCostPrice === "" || !Number.isFinite(costpriceNum) || costpriceNum < 0) {
+            alert("Cost price must be a valid non-negative number");
+            return;
+        }
+        if (newRating === "" || !Number.isFinite(ratingNum) || ratingNum < 0 || ratingNum > 5) {
+            alert("Rating must be a number between 0 and 5");
+            return;
+        }
+
         try {
             const res = await fetch(`/api/products/${id}`, {
                 method: "PUT",
                 headers: {
                     "Content-Type": "application/json"
                 },
-                body: JSON.stringify({ newTitle, newCompany, newPrice, newCostPrice, newImage, newRating })
-            })
+                body: JSON.stringify({
+                    newTitle: newTitle.trim(),
+                    newCompany: newCompany.trim(),
+                    newPrice: priceNum,
+                    newCostprice: costpriceNum,
+                    newImage: newImage.trim(),
+                    newRating: ratingNum,
+                    newCategory,
+                    newSubcategory: availableSubcategories.length > 0 ? newSubcategory : "",
+                    newTags: normalizeTags(newTagsInput),
+                })
+            });
 
             if (!res.ok) {
-                throw new Error("Failed to update product");
+                const data = await res.json().catch(() => ({}));
+                throw new Error(data.message || "Failed to update product");
             }
             router.refresh();
             router.push("/sellerpage");
         } catch (error) {
-            console.log(error);
+            console.error(error);
+            alert(error.message || "Failed to update product");
         }
-    }
+    };
 
     const inputStyle =
         "border-2 m-2 p-2 border-slate-300 rounded-lg bg-slate-100 focus:bg-slate-200";
-
-    const fileInputStyle =
-        "border-2 m-2 h-20 cursor-pointer text-md p-2 bg-slate-100 rounded-lg";
 
     const labelstyle =
         "ml-2 text-md font-bold";
 
     return (
-        <div className="mt-20 lg:mt-30 mb-10 flex flex-col items-center ">
-            <h1 className="text-4xl lg:text-7xl m-5">Edit Products Here</h1>
+        <div className="pt-28 md:pt-32 pb-24 flex flex-col items-center w-full px-4">
+            <h1 className="text-3xl lg:text-5xl font-extrabold m-5 text-slate-900">Edit Product</h1>
 
             <form onSubmit={handleSubmit} className="flex flex-col w-[90%] lg:w-[50%] border border-slate-200 rounded-xl p-10">
 
@@ -67,12 +120,50 @@ export default function EditProductForm({ id, title, company, price, costprice, 
                     placeholder="Company Name"
                 />
 
+                <label className={labelstyle}>Category</label>
+                <select
+                    onChange={(e) => handleCategoryChange(e.target.value)}
+                    value={newCategory}
+                    className={inputStyle}
+                >
+                    {CATEGORIES.map((cat) => (
+                        <option key={cat} value={cat}>{cat}</option>
+                    ))}
+                </select>
+
+                {availableSubcategories.length > 0 && (
+                    <>
+                        <label className={labelstyle}>Subcategory</label>
+                        <select
+                            onChange={(e) => setNewSubcategory(e.target.value)}
+                            value={newSubcategory}
+                            className={inputStyle}
+                        >
+                            <option value="">Select subcategory</option>
+                            {availableSubcategories.map((sub) => (
+                                <option key={sub} value={sub}>{sub}</option>
+                            ))}
+                        </select>
+                    </>
+                )}
+
+                <label className={labelstyle}>Tags (comma separated)</label>
+                <input
+                    onChange={(e) => setNewTagsInput(e.target.value)}
+                    value={newTagsInput}
+                    className={inputStyle}
+                    type="text"
+                    placeholder="e.g. casual, cotton, summer, men"
+                />
+
                 <label className={labelstyle}>Price</label>
                 <input
                     onChange={(e) => setNewPrice(e.target.value)}
                     value={newPrice}
                     className={inputStyle}
-                    type="text"
+                    type="number"
+                    min="0"
+                    step="any"
                     placeholder="Price"
                 />
 
@@ -81,7 +172,9 @@ export default function EditProductForm({ id, title, company, price, costprice, 
                     onChange={(e) => setNewCostPrice(e.target.value)}
                     value={newCostPrice}
                     className={inputStyle}
-                    type="text"
+                    type="number"
+                    min="0"
+                    step="any"
                     placeholder="Cost Price"
                 />
 
@@ -91,19 +184,14 @@ export default function EditProductForm({ id, title, company, price, costprice, 
                     onChange={(e) => setNewRating(e.target.value)}
                     value={newRating}
                     className={inputStyle}
-                    type="text"
-                    placeholder="Product Rating"
+                    type="number"
+                    min="0"
+                    max="5"
+                    step="0.1"
+                    placeholder="Product Rating (0-5)"
                 />
 
 
-
-                {/* <label className={labelstyle}>Add Images</label>
-                <input
-                    className={fileInputStyle}
-                    type="file"
-                />
-
-                <p className="ml-[50%] text-md ">or</p> */}
 
                 <label className={labelstyle}>Image Link</label>
                 <input
@@ -114,8 +202,8 @@ export default function EditProductForm({ id, title, company, price, costprice, 
                     placeholder="Image URL"
                 />
 
-                <button type="submit" className="border-2 m-2 cursor-pointer hover:bg-amber-200" >
-                    Save
+                <button type="submit" className="cursor-pointer m-2 mt-4 bg-amber-500 hover:bg-amber-600 text-black py-2.5 rounded-lg font-bold transition-colors shadow-sm" >
+                    Save Changes
                 </button>
 
             </form>

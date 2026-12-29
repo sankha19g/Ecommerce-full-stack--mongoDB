@@ -1,23 +1,5 @@
-import CardsSkeleton from "@/app/components/cardsSkeleton";
+import SectionLoadingSkeleton from "../components/SectionLoadingSkeleton";
 
-
-
-
-
-
-function LoadingGrid() {
-    return (
-        <>
-            {Array.from({ length: 5 }).map((_, i) => (
-                <CardsSkeleton key={i} />
-            ))}
-        </>
-    );
-}
 export default function Loading() {
-    return (
-        <>
-            <LoadingGrid />
-        </>
-    );
+    return <SectionLoadingSkeleton showCategories={false} />;
 }

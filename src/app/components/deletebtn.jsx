@@ -7,20 +7,23 @@ export default function Deletebtn({ id }) {
     const router = useRouter();
     const removeProduct = async () => {
         const confirmed = confirm("Are you sure you want to delete this product?");
-        if (confirmed) {
+        if (!confirmed) return;
+
+        try {
             const res = await fetch(`/api/products?id=${id}`, {
                 method: "DELETE",
             });
             if (res.ok) {
                 router.refresh();
+            } else {
+                const data = await res.json().catch(() => ({}));
+                alert(data.message || "Failed to delete");
             }
-            else {
-                alert("Failed to delete");
-            }
-
+        } catch (error) {
+            console.error("Delete product error:", error);
+            alert("Failed to delete product. Please try again.");
         }
-
-    }
+    };
 
 
     return (

@@ -1,0 +1,98 @@
+[
+    {
+        "_id": "men-1",
+        "title": "Men's Running Sports Shoes",
+        "company": "Campus",
+        "price": 1299,
+        "costprice": 2199,
+        "rating": 4,
+        "category": "Shoes",
+        "subcategory": "",
+        "tags": ["men", "shoes", "running", "sports", "sneakers", "footwear", "campus"],
+        "image": "https://m.media-amazon.com/images/I/41OQXNnmjOL._AC_UL480_QL65_.jpg"
+    },
+    {
+        "_id": "men-2",
+        "title": "Classic Casual Cotton Shirt",
+        "company": "Allen Solly",
+        "price": 999,
+        "costprice": 1799,
+        "rating": 4.5,
+        "category": "Top wear",
+        "subcategory": "Shirt",
+        "tags": ["men", "shirt", "casual", "cotton", "top wear", "allen solly"],
+        "image": "https://images-eu.ssl-images-amazon.com/images/I/61qMMGkDHfL._AC_SR300,375,0,C_BR3_.jpg"
+    },
+    {
+        "_id": "men-3",
+        "title": "Essential Crew-Neck Cotton T-Shirt",
+        "company": "H&M",
+        "price": 599,
+        "costprice": 999,
+        "rating": 4.5,
+        "category": "Top wear",
+        "subcategory": "T-shirt",
+        "tags": ["men", "t-shirt", "tshirt", "cotton", "casual", "top wear"],
+        "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80"
+    },
+    {
+        "_id": "men-4",
+        "title": "Lightweight Winter Bomber Jacket",
+        "company": "Roadster",
+        "price": 1899,
+        "costprice": 3499,
+        "rating": 4,
+        "category": "Top wear",
+        "subcategory": "Jackets",
+        "tags": ["men", "jacket", "jackets", "bomber", "winter", "outerwear"],
+        "image": "https://m.media-amazon.com/images/I/318VgxVnijL.__AC_SR166,182___.jpg"
+    },
+    {
+        "_id": "men-5",
+        "title": "Cozy Knit Pullover Sweater",
+        "company": "Marks & Spencer",
+        "price": 1799,
+        "costprice": 2999,
+        "rating": 4.5,
+        "category": "Top wear",
+        "subcategory": "Sweater",
+        "tags": ["men", "sweater", "winter", "knit", "pullover", "top wear"],
+        "image": "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=600&q=80"
+    },
+    {
+        "_id": "men-6",
+        "title": "Straight Fit Indigo Denim Jeans",
+        "company": "Levi's",
+        "price": 1699,
+        "costprice": 2999,
+        "rating": 4.5,
+        "category": "Bottoms",
+        "subcategory": "Jeans",
+        "tags": ["men", "jeans", "denim", "bottoms", "casual", "levis"],
+        "image": "https://images.unsplash.com/photo-1542272604-787c3835535d?w=600&q=80"
+    },
+    {
+        "_id": "men-7",
+        "title": "Slim Fit Chino Trousers",
+        "company": "Louis Philippe",
+        "price": 1399,
+        "costprice": 2499,
+        "rating": 4,
+        "category": "Bottoms",
+        "subcategory": "Trousers",
+        "tags": ["men", "trousers", "chinos", "pants", "slim fit", "bottoms"],
+        "image": "https://images-eu.ssl-images-amazon.com/images/I/61dFcpPdJkL._AC_SR300,375,0,C_BR3_.jpg"
+    },
+    {
+        "_id": "men-8",
+        "title": "Water-Resistant Travel Backpack",
+        "company": "American Tourister",
+        "price": 1599,
+        "costprice": 2899,
+        "rating": 4,
+        "category": "Bags",
+        "subcategory": "",
+        "tags": ["men", "bag", "bags", "backpack", "travel", "laptop bag"],
+        "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80"
+    }
+]

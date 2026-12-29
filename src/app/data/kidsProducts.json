@@ -1,0 +1,98 @@
+[
+    {
+        "_id": "kids-1",
+        "title": "Boys Cotton Casual Tee & Shorts Set",
+        "company": "Hopscotch",
+        "price": 699,
+        "costprice": 1299,
+        "rating": 4.5,
+        "category": "Boys Clothing",
+        "subcategory": "T-Shirts",
+        "tags": ["kids", "boys", "t-shirt", "cotton", "casual", "summer"],
+        "image": "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=600&q=80"
+    },
+    {
+        "_id": "kids-2",
+        "title": "Girls Party Flared Frock Dress",
+        "company": "Carter's",
+        "price": 999,
+        "costprice": 1799,
+        "rating": 5,
+        "category": "Girls Clothing",
+        "subcategory": "Frocks",
+        "tags": ["kids", "girls", "frock", "dress", "party", "cute"],
+        "image": "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=600&q=80"
+    },
+    {
+        "_id": "kids-3",
+        "title": "Organic Cotton Infant Romper Set",
+        "company": "FirstCry",
+        "price": 549,
+        "costprice": 999,
+        "rating": 4.5,
+        "category": "Infant Essentials",
+        "subcategory": "",
+        "tags": ["kids", "infant", "baby", "romper", "organic cotton", "essentials"],
+        "image": "https://images.unsplash.com/photo-1522771930-78848d9293e8?w=600&q=80"
+    },
+    {
+        "_id": "kids-4",
+        "title": "Lightweight Kids Running Sneakers",
+        "company": "Puma Kids",
+        "price": 1199,
+        "costprice": 1999,
+        "rating": 4.5,
+        "category": "Kids Footwear",
+        "subcategory": "",
+        "tags": ["kids", "shoes", "sneakers", "footwear", "sports", "puma"],
+        "image": "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=600&q=80"
+    },
+    {
+        "_id": "kids-5",
+        "title": "Creative Building Blocks Toy Kit",
+        "company": "Lego",
+        "price": 1499,
+        "costprice": 2499,
+        "rating": 5,
+        "category": "Toys & Bags",
+        "subcategory": "",
+        "tags": ["kids", "toys", "blocks", "games", "creative", "gift"],
+        "image": "https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=600&q=80"
+    },
+    {
+        "_id": "kids-6",
+        "title": "Boys Printed Everyday Shirt",
+        "company": "Allen Solly Junior",
+        "price": 799,
+        "costprice": 1399,
+        "rating": 4,
+        "category": "Boys Clothing",
+        "subcategory": "Shirts",
+        "tags": ["kids", "boys", "shirt", "printed", "cotton", "casual"],
+        "image": "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=600&q=80"
+    },
+    {
+        "_id": "kids-7",
+        "title": "Girls Pastel Co-Ord Play Set",
+        "company": "H&M Kids",
+        "price": 849,
+        "costprice": 1499,
+        "rating": 4.5,
+        "category": "Girls Clothing",
+        "subcategory": "Sets",
+        "tags": ["kids", "girls", "set", "pastel", "playwear", "cotton"],
+        "image": "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=600&q=80"
+    },
+    {
+        "_id": "kids-8",
+        "title": "Mini Explorer School Backpack",
+        "company": "Skybags",
+        "price": 899,
+        "costprice": 1599,
+        "rating": 4,
+        "category": "Toys & Bags",
+        "subcategory": "",
+        "tags": ["kids", "bag", "backpack", "school", "travel"],
+        "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80"
+    }
+]

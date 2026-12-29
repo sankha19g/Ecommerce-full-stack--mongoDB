@@ -8,6 +8,12 @@ const productSchema = new Schema(
         image: String,
         rating: Number,
         company: String,
+        category: String,
+        subcategory: String,
+        tags: {
+            type: [String],
+            default: [],
+        },
     },
     {
         timestamps: true,

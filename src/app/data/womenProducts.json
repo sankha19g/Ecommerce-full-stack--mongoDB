@@ -1,0 +1,98 @@
+[
+    {
+        "_id": "women-1",
+        "title": "Embroidered Silk Festive Saree",
+        "company": "Fabindia",
+        "price": 2499,
+        "costprice": 4999,
+        "rating": 5,
+        "category": "Ethnic Wear",
+        "subcategory": "Sarees",
+        "tags": ["women", "saree", "ethnic wear", "silk", "festive", "traditional"],
+        "image": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&q=80"
+    },
+    {
+        "_id": "women-2",
+        "title": "Floral A-Line Midi Dress",
+        "company": "Zara",
+        "price": 1999,
+        "costprice": 3499,
+        "rating": 4.5,
+        "category": "Western Wear",
+        "subcategory": "Dresses",
+        "tags": ["women", "dress", "western wear", "midi", "party", "summer"],
+        "image": "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&q=80"
+    },
+    {
+        "_id": "women-3",
+        "title": "Chiffon Relaxed Fit Blouse Top",
+        "company": "Mango",
+        "price": 899,
+        "costprice": 1599,
+        "rating": 4,
+        "category": "Western Wear",
+        "subcategory": "Tops",
+        "tags": ["women", "top", "tops", "blouse", "western wear", "casual"],
+        "image": "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=600&q=80"
+    },
+    {
+        "_id": "women-4",
+        "title": "Classic Structured Leather Handbag",
+        "company": "Caprese",
+        "price": 1799,
+        "costprice": 3999,
+        "rating": 4.5,
+        "category": "Handbags",
+        "subcategory": "",
+        "tags": ["women", "handbag", "handbags", "bag", "leather", "caprese"],
+        "image": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80"
+    },
+    {
+        "_id": "women-5",
+        "title": "Signature Pointed-Toe Block Heels",
+        "company": "Aldo",
+        "price": 2199,
+        "costprice": 3899,
+        "rating": 4.5,
+        "category": "Footwear",
+        "subcategory": "Heels",
+        "tags": ["women", "heels", "footwear", "shoes", "party", "aldo"],
+        "image": "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600&q=80"
+    },
+    {
+        "_id": "women-6",
+        "title": "Rose Gold Analog Strap Watch",
+        "company": "Titan Raga",
+        "price": 2999,
+        "costprice": 4999,
+        "rating": 5,
+        "category": "Watches",
+        "subcategory": "",
+        "tags": ["women", "watch", "watches", "analog", "rose gold", "titan"],
+        "image": "https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=600&q=80"
+    },
+    {
+        "_id": "women-7",
+        "title": "High-Waist Relaxed Denim Jeans",
+        "company": "Only",
+        "price": 1499,
+        "costprice": 2599,
+        "rating": 4,
+        "category": "Western Wear",
+        "subcategory": "Jeans",
+        "tags": ["women", "jeans", "denim", "western wear", "casual"],
+        "image": "https://images.unsplash.com/photo-1542272604-787c3835535d?w=600&q=80"
+    },
+    {
+        "_id": "women-8",
+        "title": "Printed Cotton Straight Kurta",
+        "company": "Biba",
+        "price": 1099,
+        "costprice": 1999,
+        "rating": 4.5,
+        "category": "Ethnic Wear",
+        "subcategory": "Kurtas",
+        "tags": ["women", "kurta", "kurtas", "ethnic wear", "cotton", "biba"],
+        "image": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&q=80"
+    }
+]
